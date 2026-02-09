@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Address Book</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" 
+    rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" 
+    crossorigin="anonymous">
+    <style>
+        body{
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            
+    font-family: 'Poppins', sans-serif;
+
+
+        }
+        .card{
+            border-radius :15px;
+            border-width:3px;
+            border-color: black;
+            border:2px solid rgba(0,0,0,0.1);
+            
+        }
+        .btn:hover{
+            background-color: black;
+             transform: scale(1.1);
+             
+        }
+        .btna{
+            transition: transform 1s ease;
+        }
+        .btna:hover{
+            transform:translate(5px)
+            
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow p-4 mb-4">
+                    <h2 class="text-center mb-4">Address book</h2>
+                    <!--Form-->
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <input type="text" id="name" class="form-control" placeholder="name">
+                        </div>
+                        <div class="col-md-6">
+                            <input type="text" id="phone" class="form-control" placeholder="phone number">
+                        </div>
+                         <div class="col-md-6">
+                            <input type="text" id="email" class="form-control" placeholder="Email">
+                        </div>
+                          <div class="col-md-6">
+                            <input type="text" id="address" class="form-control" placeholder="address">
+                    </div>
+                    <div class="col shadow p-3">
+                        <button  class="btn btn-primary w-100" onclick="addcontact()">Add contact</button>
+       </div></div>     
+     </div>
+    <div class='card shadow p-4'>
+        <h4 class="text-center mb-3">Saved contacts</h4>
+        <table class="table table-bordered table-hover text-center">
+            <thead class="table-dark">
+                <tr>
+                    <th>name:</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>Address</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="contactList"></tbody>
+        </table>
+    </div>
+       </div>
+    <script>
+        let contacts=JSON.parse(localStorage.getItem("contacts")) || [];
+
+        function displaycontacts()
+        {
+            let list=document.getElementById("contactList");
+            list.innerHTML="";
+
+            contacts.forEach((contacts,index) => {
+                list.innerHTML +=`
+                <tr>
+                    <td>${contacts.name}</td>
+                    <td>${contacts.phone}</td>
+                    <td>${contacts.email}</td>
+                    <td>${contacts.address}</td>
+                    <td>
+                
+                    <span><button class=" btna btn-sm" onclick="deletecontact (${index})">
+                        Delete</button></td>
+                    </span></tr>`;
+            });
+        }
+        function addcontact()
+        {
+            var name=document.getElementById("name").value;
+            var phone=document.getElementById("phone").value;
+            var email=document.getElementById("email").value;
+            var address=document.getElementById("address").value;
+
+            if(name==""||phone==""){
+                alert("fill all the fields");
+                return;
+            }
+            contacts.push({name,phone,email,address});
+            localStorage.setItem("contacts",JSON.stringify(contacts));
+            document.querySelectorAll("input").forEach(input=>input.value="");
+            displaycontacts();
+         }
+        function deletecontact(index){
+              const contact = contacts[index];
+
+    const message = `
+Are you sure you want to delete this contact?
+
+Name: ${contact.name}
+Phone: ${contact.phone}
+Email: ${contact.email}
+Address: ${contact.address}
+`;
+
+    if (!confirm(message)) return;
+           contacts.splice(index,1) ;
+           localStorage.setItem("contacts",JSON.stringify(contacts));
+           displaycontacts();
+        }
+        displaycontacts();
+    </script>
+</body>
+</html>
